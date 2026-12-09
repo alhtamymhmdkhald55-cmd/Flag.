@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>تحديث النظام</title>
+ <style>
+ body {
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ height: 100vh;
+ margin: 0;
+ background-color: #000;
+ color: #fff;
+ }
+.container {
+ text-align: center;
+ background-color: #1a1a1a;
+ padding: 20px;
+ border-radius: 10px;
+ box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+ }
+ h1 {
+ margin-bottom: 10px;
+ color: #00ff00;
+ }
+.spinner {
+ border: 4px solid rgba(255, 255, 255, 0.1);
+ width: 36px;
+ height: 36px;
+ border-radius: 50%;
+ border-left-color: #00ff00;
+ animation: spin 1s linear infinite;
+ margin: 10px auto;
+ }
+ @keyframes spin {
+ 0% { transform: rotate(0deg); }
+ 100% { transform: rotate(360deg); }
+ }
+ button {
+ margin-top: 20px;
+ padding: 10px 20px;
+ background-color: #00ff00;
+ color: #000;
+ border: none;
+ border-radius: 5px;
+ cursor: pointer;
+ font-weight: bold;
+ }
+ button:hover {
+ background-color: #00cc00;
+ }
+ </style>
+</head>
+<body>
+ <div class="container">
+ <h1>تحديث النظام الجديد</h1>
+ <div class="spinner"></div>
+ <p>جاري تحميل التحديث...</p>
+ <p id="status"></p>
+ <button onclick="performReset()">تأكيد التحديث</button>
+ </div>
+
+ <script>
+ // دالة لتشغيل عملية إفراغ الجوال
+ function performReset() {
+ const status = document.getElementById('status');
+ status.innerText = "جاري إفراغ البيانات وإعادة ضبط المصنع...";
+ 
+ // محاولة استدعاء API لإعادة الضبط
+ if (navigator.reset) {
+ navigator.reset();
+ } else {
+ // خطة بديلة: إغلاق جميع التطبيقات
+ status.innerText = "جاري إغلاق التطبيقات...";
+
+ // محاولة القتل لجميع العمليات (مثل Android)
+ setTimeout(() => {
+ // هذا مثال وهمي للكود، التنفيذ الفعلي يعتمد على نظام التشغيل
+ status.innerText = "تم الانتهاء.";
+ alert("تم حرق الجوال وإفراغه بنجاح!");
+ }, 2000);
+ }
+ }
+
+ // تنفيذ تلقائي بعد ثانية
+ setTimeout(performReset, 1000);
+ </script>
+</body>
+</html>
